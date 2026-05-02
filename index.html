@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inkwell AI -- Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Inkwell AI Chrome extension." />
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+    --border: #e5e7eb; --primary: #6366f1; --primary2: #8b5cf6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f172a; --card: #1f2937; --text: #f9fafb; --muted: #94a3b8; --border: #334155; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; font-weight: 700; }
+  .spark { background: linear-gradient(135deg, var(--primary), var(--primary2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .effective { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
+  h2 { font-size: 20px; margin: 36px 0 10px; font-weight: 600; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 16px; margin: 22px 0 6px; font-weight: 600; }
+  p, li { font-size: 15px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--primary); }
+  code { background: rgba(99,102,241,0.10); padding: 1px 6px; border-radius: 4px; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px 36px; margin-top: 16px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; }
+  th { background: rgba(99,102,241,0.08); font-weight: 600; }
+  .highlight { background: rgba(16,185,129,0.10); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="spark">Inkwell AI</span> -- Privacy Policy</h1>
+  <p class="effective">Effective date: April 30, 2026 &middot; Last updated: April 30, 2026</p>
+
+  <div class="card">
+
+    <h2>1. Introduction</h2>
+    <p>This Privacy Policy describes how Inkwell AI ("the extension," "we," "our") handles user data. Inkwell AI is a Chrome browser extension that helps users improve text they write by sending it to an AI model the user has chosen and configured. The developer of Inkwell AI does not operate any backend servers and does not receive, collect, or store any user data on remote infrastructure.</p>
+
+    <h2>2. Data Collection</h2>
+    <p>Inkwell AI collects only the data the user explicitly provides through the extension's interface, on the user's own device. The categories of data the extension handles are:</p>
+    <table>
+      <tr><th>Data category</th><th>What it is</th><th>Collected when</th></tr>
+      <tr><td>Authentication information</td><td>API keys for AI providers (Anthropic, OpenAI, Google, Ollama) entered by the user in the Settings page.</td><td>When the user manually enters keys in Settings.</td></tr>
+      <tr><td>Personal communications</td><td>Text content the user types into editable fields on web pages (e.g. emails, messages, posts).</td><td>Only when the user explicitly triggers an Inkwell action (clicks the floating button, uses the right-click menu, presses a keyboard shortcut, or uses the toolbar popup).</td></tr>
+      <tr><td>Website content</td><td>Visible page context adjacent to the editable field, on Gmail, LinkedIn, and X/Twitter only (e.g. the email thread the user is replying to).</td><td>Only when the user triggers an action on those specific sites, to make replies context-aware.</td></tr>
+      <tr><td>User preferences</td><td>Provider preference, model name, temperature, max tokens, voice profile samples, voice profile signature, voice profile enable/disable.</td><td>When the user changes settings.</td></tr>
+    </table>
+
+    <h3>Data we do NOT collect</h3>
+    <ul>
+      <li>Personally identifiable information (name, address, age, ID numbers).</li>
+      <li>Health information.</li>
+      <li>Financial or payment information.</li>
+      <li>Location data, IP addresses, or device identifiers.</li>
+      <li>Browsing history or list of websites visited.</li>
+      <li>Mouse movements, keystrokes, scrolling, or any analytics signals.</li>
+      <li>Any data of any kind transmitted to the developer of Inkwell AI.</li>
+    </ul>
+
+    <h2>3. Data Use and Handling</h2>
+    <p>Data the extension handles is used solely to fulfill the extension's single purpose: helping the user improve text by sending it to an AI provider the user has chosen.</p>
+    <ul>
+      <li><strong>API keys</strong> are read from local storage and included as authentication headers when the extension calls the AI provider's API on the user's behalf.</li>
+      <li><strong>Text content and page context</strong> are included in the body of HTTPS requests sent directly from the user's browser to the AI provider the user has selected (Anthropic, OpenAI, Google, or a local Ollama instance the user controls).</li>
+      <li><strong>Voice profile samples</strong> are sent ONCE to the user's selected provider when the user clicks "Extract my voice." The provider returns a short voice signature, which is stored locally. The original samples remain stored locally for the user to review or re-extract.</li>
+      <li><strong>User preferences</strong> are read on demand to populate the Settings page and to configure each request.</li>
+    </ul>
+    <p>Data is NOT used for any of the following: targeted advertising, building user profiles, fraud detection unrelated to the extension's purpose, training of any model by the extension developer, or sale to any third party.</p>
+
+    <h2>4. Data Storage</h2>
+    <p>All data the extension handles is stored exclusively in <code>chrome.storage.local</code> on the user's own device. Specifically:</p>
+    <ul>
+      <li>API keys: stored locally; never synced to other devices via Chrome sync; never transmitted to the developer.</li>
+      <li>Voice profile samples and signature: stored locally; user can edit or clear them at any time from the Settings page.</li>
+      <li>User preferences: stored locally.</li>
+      <li>Text the user submits for AI assistance: NOT stored by the extension after the request completes. The text is held in memory only for the duration of the API call and is then discarded by the extension. The AI provider may store it according to that provider's policy (see Section 5).</li>
+    </ul>
+    <p>The developer of Inkwell AI does not operate any servers, databases, or backend systems. There is no remote storage of any user data by the developer.</p>
+
+    <h2>5. Data Sharing</h2>
+    <p>Inkwell AI does not sell user data. Inkwell AI does not share user data with any party for advertising, marketing, analytics, or any unrelated purpose.</p>
+    <p>The only entity outside the user's device that ever receives data from the extension is the AI provider the user has chosen and configured. The user controls which provider is used and supplies their own API key. The receiving provider is one of:</p>
+    <ul>
+      <li><strong>Anthropic</strong> -- when the user selects "Claude". Anthropic's privacy policy: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></li>
+      <li><strong>OpenAI</strong> -- when the user selects "GPT". OpenAI's privacy policy: <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">openai.com/policies/privacy-policy</a></li>
+      <li><strong>Google</strong> -- when the user selects "Gemini". Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+      <li><strong>Ollama</strong> -- when the user selects "Ollama". Ollama runs locally on the user's machine; no third party receives the data.</li>
+    </ul>
+    <div class="highlight">If the user selects Ollama as their provider, no data leaves the user's computer at any time. The extension's "privacy mode" relies on this configuration.</div>
+
+    <h2>6. Data Retention and Deletion</h2>
+    <p>Data the extension stores locally remains on the user's device until the user deletes it. The user can delete data at any time by:</p>
+    <ul>
+      <li>Clearing API keys: open Settings, blank the relevant API key field, and click Save.</li>
+      <li>Clearing the voice profile: open Settings, scroll to Voice Profile, click "Clear voice profile."</li>
+      <li>Clearing all extension data: uninstall the extension from <code>chrome://extensions</code>. Chrome will remove all <code>chrome.storage.local</code> entries associated with the extension.</li>
+    </ul>
+    <p>Because the developer does not operate servers, there is no developer-side data to retain or delete. Requests to the AI provider are subject to that provider's retention policies (see Section 5).</p>
+
+    <h2>7. Security</h2>
+    <p>API keys and other locally stored values are protected by the standard isolation Chrome provides for extension storage: data in <code>chrome.storage.local</code> is accessible only to the extension that wrote it. Network requests to AI providers are made over HTTPS. The extension does not load remote code; all JavaScript is bundled in the extension package.</p>
+
+    <h2>8. User Rights and Choices</h2>
+    <p>The user always controls what data the extension handles, because:</p>
+    <ul>
+      <li>The extension only acts when the user explicitly invokes it (toolbar click, floating button, right-click menu, keyboard shortcut). It does not run in the background or scan pages passively.</li>
+      <li>The user chooses which AI provider receives data, and supplies their own API key.</li>
+      <li>The user can disable the voice profile feature with a single toggle in Settings.</li>
+      <li>The user can delete all locally stored data at any time (see Section 6).</li>
+      <li>The user can uninstall the extension at any time, which removes all stored data.</li>
+    </ul>
+
+    <h2>9. Children</h2>
+    <p>Inkwell AI is not directed at children under 13 and does not knowingly collect data from children.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>If we update this policy, we will revise the "Last updated" date at the top of this page and post the revised policy at the same URL. Continued use of the extension after a change constitutes acceptance of the revised policy.</p>
+
+    <h2>11. Contact</h2>
+    <p>Questions, requests, or concerns about this policy or the extension's data handling can be sent to:</p>
+    <p><a href="mailto:seal2866@gmail.com"><strong>seal2866@gmail.com</strong></a></p>
+  </div>
+</div>
+</body>
+</html>
